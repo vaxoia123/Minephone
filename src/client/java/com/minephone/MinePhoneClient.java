@@ -1,3 +1,4 @@
+
 package com.minephone;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -17,17 +18,20 @@ public class MinePhoneClient implements ClientModInitializer {
         PhoneHud.register();
 
         var category = KeyMapping.Category.register(
-            Identifier.fromNamespaceAndPath("minephone", "main")
-        );
-
-        KeyMapping phoneKey = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping(
-                "key.minephone.open",
-                InputConstants.Type.KEYSYM,
-                InputConstants.KEY_P,
-                category
+            Identifier.fromNamespaceAndPath(
+                "minephone", "main"
             )
         );
+
+        KeyMapping phoneKey =
+            KeyMappingHelper.registerKeyMapping(
+                new KeyMapping(
+                    "key.minephone.open",
+                    InputConstants.Type.KEYBOARD,
+                    InputConstants.KEY_P,
+                    category
+                )
+            );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (phoneKey.consumeClick()) {
