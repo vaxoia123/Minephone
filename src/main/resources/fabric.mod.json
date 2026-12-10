@@ -1,0 +1,20 @@
+
+{
+  "schemaVersion": 1,
+  "id": "minephone",
+  "version": "${version}",
+  "name": "MinePhone",
+  "description": "A Minecraft smartphone with calls, messages and video.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.minephone.MinePhoneClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
