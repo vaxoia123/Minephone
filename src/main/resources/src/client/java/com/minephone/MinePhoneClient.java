@@ -1,47 +1,37 @@
 
 package com.minephone;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.input.KeyEvent;
 
 public class MinePhoneClient implements ClientModInitializer {
 
-    private static KeyMapping phoneKey;
     public static boolean phoneOpen = false;
+
+    private static final KeyMapping.Category CATEGORY =
+        KeyMapping.Category.register(
+            Identifier.fromNamespaceAndPath("minephone", "main")
+        );
 
     @Override
     public void onInitializeClient() {
 
-        var category = KeyMapping.Category.register(
-            Identifier.fromNamespaceAndPath("minephone", "phone")
-        );
-
-        phoneKey = KeyMappingHelper.registerKeyMapping(
+        KeyMapping phoneKey = KeyMappingHelper.registerKeyMapping(
             new KeyMapping(
                 "key.minephone.open",
-                80,
-                category
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_P,
+                CATEGORY
             )
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (phoneKey.consumeClick()) {
                 phoneOpen = !phoneOpen;
-
-                if (client.player != null) {
-                    client.player.displayClientMessage(
-                        Component.literal(
-                            phoneOpen ? "MinePhone opened!" : "MinePhone closed!"
-                        ),
-                        true
-                    );
-                }
             }
         });
     }
