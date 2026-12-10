@@ -1,67 +1,60 @@
 
 package com.minephone;
 
-import net.fabricmc.fabric.api.client.rendering.v1.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
 public class PhoneHud {
 
     public static void register() {
-
         HudElementRegistry.addLast(
-            IdentifiedLayer.of(
-                Identifier.fromNamespaceAndPath(
-                    "minephone", "phone_hud"
-                ),
-                (graphics, tickCounter) -> render(graphics)
-            )
+            Identifier.fromNamespaceAndPath(
+                "minephone", "phone_hud"
+            ),
+            (graphics, tickCounter) -> render(graphics)
         );
     }
 
-    private static void render(GuiGraphics graphics) {
+    private static void render(GuiGraphicsExtractor graphics) {
 
         if (!MinePhoneClient.phoneOpen) return;
 
         Minecraft client = Minecraft.getInstance();
 
-        int width = client.getWindow().getGuiScaledWidth();
-        int height = client.getWindow().getGuiScaledHeight();
+        int width = graphics.guiWidth();
+        int height = graphics.guiHeight();
 
         int x = width / 2;
         int y = height / 2;
 
-        // Dark phone background
         graphics.fill(
-            x - 95, y - 115,
-            x + 95, y + 115,
+            x - 100, y - 120,
+            x + 100, y + 120,
             0xEE101A18
         );
 
-        // Green header
         graphics.fill(
-            x - 95, y - 115,
-            x + 95, y - 82,
+            x - 100, y - 120,
+            x + 100, y - 85,
             0xFF26794C
         );
 
-        graphics.drawCenteredString(
+        graphics.centeredText(
             client.font,
             "MINEPHONE",
-            x, y - 103,
+            x, y - 108,
             0xFFFFFFFF
         );
 
-        graphics.drawCenteredString(
+        graphics.centeredText(
             client.font,
-            "9:41  |  ONLINE",
-            x, y - 65,
+            "9:41 | ONLINE",
+            x, y - 68,
             0xFF8CE6A0
         );
 
-        // App icons
         String[] apps = {
             "PHONE", "FACETIME",
             "MESSAGES", "CAMERA",
@@ -69,9 +62,9 @@ public class PhoneHud {
         };
 
         int[][] positions = {
-            {-48, -20}, {30, -20},
-            {-48, 20}, {30, 20},
-            {-48, 60}, {30, 60}
+            {-50, -25}, {50, -25},
+            {-50, 20}, {50, 20},
+            {-50, 65}, {50, 65}
         };
 
         for (int i = 0; i < apps.length; i++) {
@@ -80,23 +73,23 @@ public class PhoneHud {
             int ay = y + positions[i][1];
 
             graphics.fill(
-                ax - 29, ay - 13,
-                ax + 29, ay + 13,
+                ax - 42, ay - 13,
+                ax + 42, ay + 13,
                 0xFF285B40
             );
 
-            graphics.drawCenteredString(
+            graphics.centeredText(
                 client.font,
                 apps[i],
-                ax, ay - 3,
+                ax, ay - 4,
                 0xFFFFFFFF
             );
         }
 
-        graphics.drawCenteredString(
+        graphics.centeredText(
             client.font,
-            "Press P to close",
-            x, y + 100,
+            "PRESS P TO CLOSE",
+            x, y + 103,
             0xFF9BC8A8
         );
     }
